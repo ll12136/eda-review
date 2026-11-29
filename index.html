@@ -239,7 +239,7 @@
       <button class="iconbtn" id="themebtn" title="切换深/浅色">◐</button>
     </div>
     <nav class="tabs" id="tabs">
-      <button data-v="home" class="on">考试地图</button>
+      <button data-v="home" class="on">开始</button>
       <button data-v="cards">速记卡</button>
       <button data-v="points">考点清单</button>
       <button data-v="quiz">刷题</button>
@@ -335,11 +335,10 @@ function go(v){
 /* ---------------- 首页 ---------------- */
 function renderHome(){
   const st = state.quiz.score;
-  const tot = {f:[st.fill[0], st.fill[1]], c:[st.choice[0], st.choice[1]], t:[st.tf[0], st.tf[1]]};
-  const qa = tot.f[0]+tot.c[0]+tot.t[0], qt = tot.f[1]+tot.c[1]+tot.t[1];
+  const qa = st.fill[0]+st.choice[0]+st.tf[0], qt = st.fill[1]+st.choice[1]+st.tf[1];
   $('#v-home').innerHTML = `
-  <h1 class="page">考试地图</h1>
-  <p class="sub">闭卷 100 分 · 120 分钟 · 2024 真题题型配分 · 全部考点按“值得投多少时间”排序</p>
+  <h1 class="page">复习网站</h1>
+  <p class="sub">闭卷 100 分 · 120 分钟 · 先看《复习笔记》按章节过一遍，再来这里背与练</p>
 
   <div class="grid g4">
     <div class="stat"><b>26</b><span>填空 13 空 × 2</span></div>
@@ -349,33 +348,12 @@ function renderHome(){
   </div>
 
   <div class="card">
-    <h2 class="sec">四条命题规律（从真题反推）</h2>
-    <table class="tb">
-      <tr><th style="width:96px">规律</th><th>内容</th></tr>
-      <tr><td><b>语言口径</b></td><td>2024 全卷是 Verilog，没有 VHDL 代码题；但提纲大量列 VHDL。结论：<b>Verilog 必须默写，VHDL 只需读懂 + 答对比简答</b>（signal/variable、out/buffer、when-else/with-select）。</td></tr>
-      <tr><td><b>大题五类</b></td><td>3-8 译码器、D 触发器、计数器（含 BCD）、移位寄存器、序列检测器——覆盖历年全部综合设计题，且都能在课件找到原例。</td></tr>
-      <tr><td><b>简答对比</b></td><td>十道提纲题里七道是“A 和 B 的区别”。凡成对概念都背成两栏对照。</td></tr>
-      <tr><td><b>填空三类</b></td><td>只考名词、数值、符号。数值只有三种：位拼接、复制拼接、延时波形；符号只有三种：<code>&lt;=</code>、<code>$</code>、<code>#</code>。</td></tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2 class="sec">复习优先级</h2>
-    <table class="tb">
-      <tr><th style="width:74px">优先级</th><th>内容</th><th style="width:76px">分值</th></tr>
-      <tr><td><span class="tag g">P0 必拿</span></td><td>3-8 译码器、D 触发器（同步/异步）、三段式 FSM、110 序列检测器</td><td>约 40</td></tr>
-      <tr><td><span class="tag g">P0 必拿</span></td><td>Verilog 数据类型、四状态、阻塞/非阻塞、always 与 assign、敏感列表</td><td>约 25</td></tr>
-      <tr><td><span class="tag w">P1 高频</span></td><td>BCD 计数器、串入并出移位、全加器结构描述、testbench</td><td>约 15</td></tr>
-      <tr><td><span class="tag w">P1 高频</span></td><td>FPGA 设计流程、功能/时序仿真、CPLD 与 FPGA 对比、LUT</td><td>约 12</td></tr>
-      <tr><td><span class="tag">P2 兜底</span></td><td>锁存器成因、独热码、状态编码、Moore/Mealy</td><td>约 8</td></tr>
-      <tr><td><span class="tag">P3 了解</span></td><td>VHDL 全部语法、UDP、specify、PLI、Johnson 编码</td><td>0~4</td></tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2 class="sec">考场时间分配</h2>
-    <p>填空 15 分钟 → 简答 30 分钟 → 程序分析 30 分钟 → 综合设计 35 分钟 → 检查 10 分钟。</p>
-    <p class="muted">综合设计题务必先画真值表 / 状态图再写代码：图形分比代码分好拿，代码写崩了图形分还在。</p>
+    <h2 class="sec">三句话</h2>
+    <ul style="margin:6px 0 4px 18px;padding:0;color:var(--ink2);font-size:14px;line-height:1.95">
+      <li>大题五类：3-8 译码器、D 触发器、计数器（含 BCD）、移位寄存器、序列检测器（第 4~6 章）。</li>
+      <li>全卷 Verilog：代码要能默写；VHDL 只需读懂、能答对比简答（第 8 章）。</li>
+      <li>简答题都是“A 和 B 的区别”，背成两栏对照（第 2、3、5 章）。</li>
+    </ul>
   </div>
 
   <div class="card">
@@ -386,20 +364,11 @@ function renderHome(){
       <div class="stat"><b>${state.wrong.length}</b><span>错题本条目</span></div>
     </div>
     <div class="row" style="margin-top:14px">
-      <button class="btn primary" onclick="go('cards')">开始速记 →</button>
+      <button class="btn primary" onclick="go('cards')">背速记卡 →</button>
       <button class="btn" onclick="go('quiz')">直接刷题</button>
       <button class="btn" onclick="go('exam')">限时模拟考</button>
-      <button class="btn ghost" onclick="resetAll()">清空全部进度</button>
     </div>
-  </div>
-
-  <div class="card">
-    <h2 class="sec">快捷键</h2>
-    <p class="muted">
-      <kbd>1</kbd>~<kbd>7</kbd> 切换标签页 ·
-      速记卡：<kbd>空格</kbd> 翻面，<kbd>←</kbd><kbd>→</kbd> 上一张下一张 ·
-      刷题：<kbd>Enter</kbd> 提交 / 下一题
-    </p>
+    <p class="muted" style="margin-top:10px">快捷键：<kbd>1</kbd>~<kbd>7</kbd> 切标签页 · 速记卡 <kbd>空格</kbd> 翻面、<kbd>←</kbd><kbd>→</kbd> 翻页</p>
   </div>`;
 }
 
@@ -1117,6 +1086,6 @@ if(location.hash === '#selftest'){
 <a href="./eda-review.pdf" target="_blank" rel="noopener" style="position:fixed;right:16px;bottom:16px;z-index:60;
    display:inline-flex;align-items:center;gap:8px;background:#2563eb;color:#fff;padding:10px 16px;border-radius:999px;
    font:14px/1 -apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif;text-decoration:none;
-   box-shadow:0 8px 24px -8px rgba(37,99,235,.8)">📄 下载 PDF 版（53 页）</a>
+   box-shadow:0 8px 24px -8px rgba(37,99,235,.8)">📄 下载 PDF 版（8 页）</a>
 </body>
 </html>
